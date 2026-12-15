@@ -1,0 +1,80 @@
+{
+  "study": "fresh_benchmark_completion_v1",
+  "seed": 271828,
+  "group": "baselines",
+  "partition": "test",
+  "package_sha256": "15ab9012c059b7b48fad9e3c74068d07948d53401acc89395188cd14314a1260",
+  "selected": {
+    "svdpp": {
+      "epoch": 50,
+      "archive_sha256": "0e2196e461883d44c2118eeb859d19dfef8394c707ec863131d17b718daab321"
+    },
+    "neumf": {
+      "epoch": 5,
+      "archive_sha256": "9799f607aa5596d998e2ac9ce8843764f0ca7475bbd1fffaced233cc7091d027"
+    },
+    "trustmf": {
+      "epoch": 5,
+      "archive_sha256": "a29b69a6dbe6d654d5c2bba2d31ab79d00493861046ad29eeb9363c3aff00bb1"
+    },
+    "graphrec": {
+      "epoch": 5,
+      "archive_sha256": "e0ad3ff3a212bbcb48905be417867970465bce46fb818286506f7328c3f19b6a"
+    }
+  },
+  "metrics": {
+    "svdpp": {
+      "recall@10": 0.01576808507726258,
+      "precision@10": 0.004518167456556082,
+      "map@10": 0.006321015566135178,
+      "ndcg@10": 0.011290527187176717,
+      "recall@20": 0.02417472669575036,
+      "precision@20": 0.0034360189573459715,
+      "map@20": 0.0068577840062312295,
+      "ndcg@20": 0.01390560197799054
+    },
+    "neumf": {
+      "recall@10": 0.03822618044373964,
+      "precision@10": 0.011248025276461297,
+      "map@10": 0.016553138546683083,
+      "ndcg@10": 0.027905214747840273,
+      "recall@20": 0.054491591906206824,
+      "precision@20": 0.008025276461295418,
+      "map@20": 0.017647266349559498,
+      "ndcg@20": 0.03282776098761205
+    },
+    "trustmf": {
+      "recall@10": 0.00038537050967777487,
+      "precision@10": 0.00020537124802527646,
+      "map@10": 0.0001284343472337153,
+      "ndcg@10": 0.0003214527949604223,
+      "recall@20": 0.001485094903241031,
+      "precision@20": 0.0002922590837282781,
+      "map@20": 0.00019726833505749258,
+      "ndcg@20": 0.0006881251136255797
+    },
+    "graphrec": {
+      "recall@10": 5.26592943654555e-05,
+      "precision@10": 1.579778830963665e-05,
+      "map@10": 5.851032707272833e-06,
+      "ndcg@10": 2.2317057323827644e-05,
+      "recall@20": 5.26592943654555e-05,
+      "precision@20": 7.898894154818326e-06,
+      "map@20": 5.851032707272833e-06,
+      "ndcg@20": 2.2317057323827644e-05
+    }
+  },
+  "frozen_proposed_metrics": {
+    "recall@10": 0.04449473352016024,
+    "precision@10": 0.012954186413902054,
+    "map@10": 0.01968312923876472,
+    "ndcg@10": 0.033045227684247,
+    "recall@20": 0.06480610587806512,
+    "precision@20": 0.009257503949447079,
+    "map@20": 0.021089521139361148,
+    "ndcg@20": 0.03921606379833006
+  },
+  "parent_result_sha256": "f6d9d0e7b3b458b0b1d296e89c692ab4bf2d0b952a43bf8eeae884cc9a1f3b35",
+  "qualification": "Benchmark completion after two-baseline test inspection; no changes to the fixed proposal or original comparator settings. One Ciao split. PDDSR is the documented reconstruction, not verified author code.",
+  "overall_superiority_established": false
+}
