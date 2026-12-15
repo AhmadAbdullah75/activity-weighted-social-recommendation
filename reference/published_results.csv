@@ -1,0 +1,17 @@
+dataset,model,metric,K,published_value,scale,table,page,condition,run_count,uncertainty
+ciao,PDDSR,MAE,,0.6683,rating units,3,14,main table; sampled one positive plus99 negatives,not reported,not reported
+ciao,PDDSR,RMSE,,0.9324,rating units,3,14,main table; sampled one positive plus99 negatives,not reported,not reported
+ciao,PDDSR,Recall,10,0.9785,fraction,4,14,main table; sampled one positive plus99 negatives,not reported,not reported
+ciao,PDDSR,Recall,20,0.9823,fraction,4,14,main table; sampled one positive plus99 negatives,not reported,not reported
+ciao,PDDSR,NDCG,10,0.9184,fraction,5,14,main table; sampled one positive plus99 negatives,not reported,not reported
+ciao,PDDSR,NDCG,20,0.9274,fraction,5,14,main table; sampled one positive plus99 negatives,not reported,not reported
+ciao,PDDSR,Precision,20,0.0491,fraction,6,15,main table; sampled one positive plus99 negatives,not reported,not reported
+ciao,PDDSR,MAP,20,0.8831,fraction,6,15,main table; sampled one positive plus99 negatives,not reported,not reported
+epinions,PDDSR,MAE,,0.7554,rating units,3,14,main table; sampled one positive plus99 negatives,not reported,not reported
+epinions,PDDSR,RMSE,,0.9647,rating units,3,14,main table; sampled one positive plus99 negatives,not reported,not reported
+epinions,PDDSR,Recall,10,0.9713,fraction,4,14,main table; sampled one positive plus99 negatives,not reported,not reported
+epinions,PDDSR,Recall,20,0.9772,fraction,4,14,main table; sampled one positive plus99 negatives,not reported,not reported
+epinions,PDDSR,NDCG,10,0.8883,fraction,5,14,main table; sampled one positive plus99 negatives,not reported,not reported
+epinions,PDDSR,NDCG,20,0.8965,fraction,5,14,main table; sampled one positive plus99 negatives,not reported,not reported
+epinions,PDDSR,Precision,20,0.0489,fraction,6,15,main table; sampled one positive plus99 negatives,not reported,not reported
+epinions,PDDSR,MAP,20,0.8512,fraction,6,15,main table; sampled one positive plus99 negatives,not reported,not reported
