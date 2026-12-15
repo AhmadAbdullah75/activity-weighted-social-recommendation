@@ -1,0 +1,117 @@
+{
+  "status": "completed",
+  "metric": "user-macro test NDCG@20",
+  "seed": 271828,
+  "test_users": 6330,
+  "resampling_seed": 20261125,
+  "replicates": 10000,
+  "analyses": [
+    {
+      "comparator": "lightgcn",
+      "mean_ndcg20_difference": 0.0026582600634793454,
+      "paired_user_bootstrap_95_interval": [
+        0.00042195130666153395,
+        0.004970162206891293
+      ],
+      "paired_sign_flip_two_sided_p": 0.025897410258974102,
+      "users_improved": 556,
+      "users_declined": 495,
+      "users_tied": 5279,
+      "holm_adjusted_p": 0.025897410258974102
+    },
+    {
+      "comparator": "diffnetpp",
+      "mean_ndcg20_difference": 0.0030906995279024988,
+      "paired_user_bootstrap_95_interval": [
+        0.0013557613734041568,
+        0.0049121292211401655
+      ],
+      "paired_sign_flip_two_sided_p": 0.0008999100089991,
+      "users_improved": 482,
+      "users_declined": 422,
+      "users_tied": 5426,
+      "holm_adjusted_p": 0.0017998200179982
+    },
+    {
+      "comparator": "svdpp",
+      "mean_ndcg20_difference": 0.025310461820339525,
+      "paired_user_bootstrap_95_interval": [
+        0.022359205770916768,
+        0.02817684974024159
+      ],
+      "paired_sign_flip_two_sided_p": 9.999000099990002e-05,
+      "users_improved": 800,
+      "users_declined": 252,
+      "users_tied": 5278,
+      "holm_adjusted_p": 0.0007999200079992001
+    },
+    {
+      "comparator": "neumf",
+      "mean_ndcg20_difference": 0.006388302810718008,
+      "paired_user_bootstrap_95_interval": [
+        0.004229934974507645,
+        0.008610749865984976
+      ],
+      "paired_sign_flip_two_sided_p": 9.999000099990002e-05,
+      "users_improved": 597,
+      "users_declined": 425,
+      "users_tied": 5308,
+      "holm_adjusted_p": 0.0007999200079992001
+    },
+    {
+      "comparator": "trustmf",
+      "mean_ndcg20_difference": 0.03852793868470448,
+      "paired_user_bootstrap_95_interval": [
+        0.035509469796301,
+        0.04153731814116586
+      ],
+      "paired_sign_flip_two_sided_p": 9.999000099990002e-05,
+      "users_improved": 933,
+      "users_declined": 29,
+      "users_tied": 5368,
+      "holm_adjusted_p": 0.0007999200079992001
+    },
+    {
+      "comparator": "graphrec",
+      "mean_ndcg20_difference": 0.03919374674100623,
+      "paired_user_bootstrap_95_interval": [
+        0.03627701393682385,
+        0.042258595813348454
+      ],
+      "paired_sign_flip_two_sided_p": 9.999000099990002e-05,
+      "users_improved": 934,
+      "users_declined": 1,
+      "users_tied": 5395,
+      "holm_adjusted_p": 0.0007999200079992001
+    },
+    {
+      "comparator": "pddsr_base",
+      "mean_ndcg20_difference": 0.01828947491684114,
+      "paired_user_bootstrap_95_interval": [
+        0.01589985997654408,
+        0.02064356249148153
+      ],
+      "paired_sign_flip_two_sided_p": 9.999000099990002e-05,
+      "users_improved": 765,
+      "users_declined": 225,
+      "users_tied": 5340,
+      "holm_adjusted_p": 0.0007999200079992001
+    },
+    {
+      "comparator": "uniform_friend_memory",
+      "mean_ndcg20_difference": 0.004223936286896843,
+      "paired_user_bootstrap_95_interval": [
+        0.0029879320109155467,
+        0.005490224767393611
+      ],
+      "paired_sign_flip_two_sided_p": 9.999000099990002e-05,
+      "users_improved": 487,
+      "users_declined": 286,
+      "users_tied": 5557,
+      "holm_adjusted_p": 0.0007999200079992001
+    }
+  ],
+  "analysis_specified_after_test": true,
+  "qualification": "Exploratory uncertainty analysis of fixed predictions. Resampling treats users as exchangeable and sign flips assume the corresponding paired null; social-network dependence can invalidate nominal intervals/p-values. One split is not independent-data or multiple-split confirmation. Do not infer that every user benefits.",
+  "no_new_model_training_or_test_inference": true
+}
