@@ -1,0 +1,131 @@
+{
+  "version": "revision_v1",
+  "created": "2026-11-23",
+  "status": "prototype_not_measured_on_gpu",
+  "hypothesis": "An interaction backbone with aligned positive labels and a bounded personalized social residual may avoid the reconstruction confidence/readout bottlenecks and harmful social transfer.",
+  "scope_change": "This is a new proposed-method candidate using a LightGCN backbone, not a repair silently applied to the original PDDSR replication. It materially changes the Phase1 architecture and is subject to the project scope/instructor direction.",
+  "novelty": "Working engineering hypothesis only. Social filtering, activity adaptation and gates have prior art; a unique research contribution or overall improvement has not been established.",
+  "model": {
+    "name": "activity_gated_social_residual",
+    "backbone": "LightGCN, dimension8/layers3",
+    "confidence": "relu(cos(z_u,z_v))*sqrt(a_u*a_v/((a_u+5)*(a_v+5)))",
+    "message": "normalized positive-confidence weighted mean of original directed friends",
+    "gate": ".25*sigmoid(theta)*tau/(tau+a_u)*mean_outgoing_confidence; theta starts0",
+    "user_vector": "z_u + gate_u*(message_u-z_u)",
+    "tau": "lower training-activity tercile using the existing TrackB convention",
+    "fallback": "exact interaction-only vector when no supported positive social confidence exists",
+    "prediction": "user-item dot product; no fixed rating-mean offset or saturating rating MLP",
+    "objective": "mean BPR plus unchanged sampled initial-embedding L2; no auxiliary link BCE",
+    "rating_metrics": "Not applicable to this ranking-only candidate; no rating-improvement claim."
+  },
+  "settings": {
+    "dimension": 8,
+    "layers": 3,
+    "batch_size": 2048,
+    "learning_rate": 0.001,
+    "regularization": 0.0001,
+    "score_chunk": 4096,
+    "gate_cap": 0.25,
+    "epoch_cap": 5,
+    "validation_every": 5,
+    "seed": 42,
+    "positive_threshold": 4.0
+  },
+  "data": {
+    "common_id": "61bc6db910be34935a1a6db17c0dc16a44a11a5115b4cce38c1bf0c052322d98",
+    "split_id": "1fb4ef60f3ebff6d0b20791d639851aab2e583475e77d0f71e8002dfec28b3d7",
+    "seed": 42,
+    "propagation": "All original training pairs, shared across all three arms.",
+    "negative_exclusion": "All original observed training pairs, including low ratings. No held-out labels enter training.",
+    "training_rows_all": 222963,
+    "training_rows_rating_ge4": 178375,
+    "training_rows_rating_gt3": 178446,
+    "validation": "all eligible Ciao validation users; fixed catalogue, original known-pair mask, rating>=4 relevance; user-macro NDCG@20",
+    "validation_users": 5670
+  },
+  "arms": [
+    {
+      "name": "lightgcn_all",
+      "purpose": "Strict interaction-only control with original all-observed implicit positives"
+    },
+    {
+      "name": "lightgcn_positive",
+      "purpose": "Matched interaction-only control using training ratings>=4; isolates label alignment"
+    },
+    {
+      "name": "gated_positive",
+      "purpose": "Same positive rows, graph, initialization and optimizer as matched control; adds the proposed social residual"
+    }
+  ],
+  "pilot": {
+    "epochs_per_arm": 5,
+    "seeds": [
+      42
+    ],
+    "arm_count": 3,
+    "candidate_count": 1,
+    "validation_after_epochs": [
+      5
+    ],
+    "interim_metric_peeking": false,
+    "hyperparameter_grid": false,
+    "local_cpu_prescreen": "Permitted before GPU use: run all three arms in the same recorded CPU environment, five complete epochs, one full validation pass each. This is exploratory feasibility evidence, not a T4 replication or final result. This addition was fixed before any new candidate validation was scored.",
+    "resume": "Exact data/source/config/environment binding, epoch-derived minibatch RNG, model/optimizer/RNG snapshots, atomic checkpoint writes and SHA256 verification.",
+    "numerics": "Deterministic algorithms; CUBLAS :4096:8; common recorded T4 runtime across all arms.",
+    "backup": "The runner saves local checkpoints. A durable Drive/Kaggle backup wrapper is NOT yet supplied by this research prototype; do not launch unattended cloud training with this runner alone."
+  },
+  "decision": {
+    "primary": "full-catalogue validation user-macro NDCG@20",
+    "go": "gated_positive - lightgcn_positive >= max(0.0001, 0.01*lightgcn_positive), AND gated_positive > lightgcn_all; integrity/finite outputs/populations must pass first.",
+    "no_go": "Otherwise stop this bounded pilot; no parameter fishing or repeated seeds to find a favourable outcome. A short-pilot failure is not proof that longer training cannot help. If the CPU prescreen fails, do not request GPU time for this candidate under the current budget.",
+    "next_if_go": "Freeze the method before a separately budgeted, equal-budget three-seed validation study against the existing six baselines and matched controls. Add a uniform-confidence social ablation before attributing gains specifically to personalization.",
+    "final_claims": "Existing test outcomes are exposed. No new old-test scoring is authorized by this protocol. A prospective confirmation plan must be fixed before final evaluation; a new split of the same dataset must be described as such, not as independent new data."
+  },
+  "rejected_shortcuts": [
+    "More epochs alone: the original runs already reached their cap or fixed patience stop.",
+    "Increasing the neighbor floor without checking activity: the original floor-two rule was inactive in audited masks.",
+    "Assuming the fixed item mean dominates: the actual diagnostic neural-score variation was substantially larger.",
+    "Renaming a strong baseline or an ensemble as a proven novel proposal.",
+    "Reusing old test outcomes for hyperparameter selection or dropping negative results."
+  ],
+  "sources": [
+    {
+      "title": "Preference-Guided Debiasing and Denoising Social Recommendation",
+      "year": 2026,
+      "url": "https://www.mdpi.com/2078-2489/17/5/473",
+      "supported_claim": "Eq14 motivates history-based pair confidence. Its missing readout details do not validate our linear concatenation implementation."
+    },
+    {
+      "title": "LightGCN: Simplifying and Powering Graph Convolution Network for Recommendation",
+      "year": 2020,
+      "url": "https://arxiv.org/abs/2002.02126",
+      "supported_claim": "Linear graph propagation and dot-product ranking are a documented collaborative-filtering backbone; their paper studies harms from unnecessary nonlinear transformations."
+    },
+    {
+      "title": "BPR: Bayesian Personalized Ranking from Implicit Feedback",
+      "year": 2009,
+      "url": "https://proceedings.mlr.press/r7/rendle09a.html",
+      "supported_claim": "Pairwise ranking is optimized for preference ordering. Mapping explicit low ratings into implicit positives is a separate project choice."
+    },
+    {
+      "title": "Robust Preference-Guided Denoising for Graph based Social Recommendation",
+      "year": 2023,
+      "url": "https://arxiv.org/abs/2303.08346",
+      "supported_claim": "Social links can be noisy; preference-guided graph filtering is prior work, not a novelty claim for this candidate."
+    },
+    {
+      "title": "Challenging Low Homophily in Social Recommendation",
+      "year": 2024,
+      "url": "https://arxiv.org/abs/2401.14606",
+      "supported_claim": "Preference-aware homophily can be low. Interaction-derived user similarities and social filtering already exist in prior work."
+    }
+  ],
+  "empirical_evidence": "outputs/revision_v1/weakness_diagnostics.json",
+  "empirical_evidence_sha256": "d621be617eaea93d9a8394f533b2c763ca53d1c58d8f02e39fd8010ae3000484",
+  "evidence_limits": [
+    "The additive confidence restriction is algebraic and numerically checked on selected weights.",
+    "Sigmoid saturation and item-order overlap are fixed training-sample diagnostics, not full-population performance evidence.",
+    "The single-minibatch gradient diagnostic cannot establish global objective conflict.",
+    "Original DiffNet++ uses rating>3 positives; new rating>=4 positives require their matched control to separate label policy from architecture."
+  ]
+}
