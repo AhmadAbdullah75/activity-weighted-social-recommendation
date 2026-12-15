@@ -1,0 +1,8 @@
+# Tested local Python3.12 Windows environment,23 October2026.
+numpy==1.26.4
+scipy==1.17.0
+torch==2.13.0
+PyYAML==6.0.3
+psutil==7.2.2
+pytest==9.1.1
+matplotlib==3.10.8
