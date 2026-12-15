@@ -1,0 +1,38 @@
+{
+  "study": "fresh_benchmark_completion_v1",
+  "seed": 271828,
+  "group": "basepaper",
+  "partition": "test",
+  "package_sha256": "15ab9012c059b7b48fad9e3c74068d07948d53401acc89395188cd14314a1260",
+  "selected": {
+    "pddsr_base": {
+      "epoch": 55,
+      "archive_sha256": "2ede30aac32ec77c64b5a8bce82371d555c2baa7e8ce3a6233bf922d1b6d80c6"
+    }
+  },
+  "metrics": {
+    "pddsr_base": {
+      "recall@10": 0.026641951666526133,
+      "precision@10": 0.007187993680884676,
+      "map@10": 0.009654925569490566,
+      "ndcg@10": 0.01753871953516718,
+      "recall@20": 0.03798546349986678,
+      "precision@20": 0.00509478672985782,
+      "map@20": 0.010434502712496446,
+      "ndcg@20": 0.020926588881488916
+    }
+  },
+  "frozen_proposed_metrics": {
+    "recall@10": 0.04449473352016024,
+    "precision@10": 0.012954186413902054,
+    "map@10": 0.01968312923876472,
+    "ndcg@10": 0.033045227684247,
+    "recall@20": 0.06480610587806512,
+    "precision@20": 0.009257503949447079,
+    "map@20": 0.021089521139361148,
+    "ndcg@20": 0.03921606379833006
+  },
+  "parent_result_sha256": "f6d9d0e7b3b458b0b1d296e89c692ab4bf2d0b952a43bf8eeae884cc9a1f3b35",
+  "qualification": "Benchmark completion after two-baseline test inspection; no changes to the fixed proposal or original comparator settings. One Ciao split. PDDSR is the documented reconstruction, not verified author code.",
+  "overall_superiority_established": false
+}
