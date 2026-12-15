@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "raw_files": {
+    "Dataset/ciao/rating.mat": {
+      "sha256": "aa793568686285a93286ba9e56954fcce347370ad2e58c785760362ab12d2c2c",
+      "bytes": 1084296
+    },
+    "Dataset/ciao/trustnetwork.mat": {
+      "sha256": "0a8963ed22e6b534ce8d14e478f54ce0af6f5a3440a67ed5a35e62486580ce3a",
+      "bytes": 204371
+    },
+    "Dataset/epinions/rating.mat": {
+      "sha256": "4fe1dd12896dbfc3d2b3e696c749947382d9725add4545cb6c44ee11c8e22159",
+      "bytes": 3360725
+    },
+    "Dataset/epinions/trustnetwork.mat": {
+      "sha256": "9cd648ab98c2e02799bfed0ae186dbc8736e97178d18bf471cc168770f39cf0a",
+      "bytes": 731441
+    }
+  },
+  "datasets": {
+    "ciao": {
+      "preparation_id": "67489aa50146d785c53436ae1e41dc99d8deaab8b181052b046b2e5954daec9a",
+      "data": {
+        "ratings": "48821f2f29d835037da520a501cac5663b45d8b26340bcbdaa2f8bd0870b2244",
+        "edges": "ecbd8c241184bfbd9f5e57b3deeddddb5da71eab1d7de0f028c0d5a43c005bb6",
+        "user_ids": "c9004beca09eab9bf4e1dbbca86e7d644df49b9b773f478c0c2447aa63f1ccad",
+        "item_ids": "df6c851f60f61376ec40fea23491f2b1bc75d435d6f7a21721b1e9f8837620de",
+        "user_mean": "272527cb9a95589c115dbf8b308c192a3222ac9c95018c61711bed89c504401a",
+        "item_mean": "3dd6145aa67d8dfb25a24de515a356afbc41a1c80173185250e8b6bb160227f4",
+        "user_count": "28746f32b5efcdc73694f1606349379c4134fa613696ca705fa5af29cac954a5",
+        "item_count": "c7b3eadeb535f6f647b8016f43b7cb3b65d3787d6565ed2f09da1a964e55303d",
+        "user_bias": "5668ec2710a2f58d8ea9e8c2743e333b0ab4ce4d9a31564047cae2b386f9e2e8",
+        "item_bias": "8aad2c0a2d23b6465da8ae92cb16855660f81dc139294d202813251b34b7b52c"
+      },
+      "splits": {
+        "train": "7333d52638494ae4c338b7f2c3a1b54241869aea69713809d6051a01b7196c36",
+        "validation": "73d138fac954400543ec2af39ceb852dffee986c6c605e0cbd8be1237bd1db58",
+        "test": "1745827938af00c97bcb8f78aa58512b34c5aba794ceddf669e79c84c60edf21"
+      },
+      "candidates": {
+        "validation": {
+          "rows": "73d138fac954400543ec2af39ceb852dffee986c6c605e0cbd8be1237bd1db58",
+          "candidates": "f991b3a9f7f64d946d74afc7f4813688dc59dd2fa74001a03ec51d999d41f184",
+          "candidate_id": "0cd6c87f8e0009950c0b25418d8eae6460f758e760b5ed883314366059b9c411",
+          "cases": 28408
+        },
+        "test": {
+          "rows": "1745827938af00c97bcb8f78aa58512b34c5aba794ceddf669e79c84c60edf21",
+          "candidates": "80fcfec91023d6634e11d941dc32f4488a1e0a164d325faa74d67cb43b14f4fa",
+          "candidate_id": "e375c43386da43990861ca9b0c2518e278bcd7f381625e2e1357e228906dfaf5",
+          "cases": 28410
+        }
+      }
+    },
+    "epinions": {
+      "preparation_id": "42ec40c6dda9fc380c98036f74ab931f73a4f2853996788c2c2d5caebfbda029",
+      "data": {
+        "ratings": "50cfcfed83dbeb23a6f3c3d4bca19cce362176ac00a2b21a5c4004228042ae43",
+        "edges": "c7189d41c98fb36ec8cfa977128781f0436e14c133b9f0bdedb6c6cd9ba1fe4d",
+        "user_ids": "52b6c93434ec63f79f091bb71247cba928a84aa8b12148878001a166557dd088",
+        "item_ids": "2081b0ec558922618a662752c9b4e81380ff9cfd1f640c4a8cd03995eb1984ad",
+        "user_mean": "c965bdd635aeae9dab148701c42f6cd744f7c255a8da388e629390802ba7f368",
+        "item_mean": "ca8d520c7cfbfdcb9eb858cdcd6fd55394507afc833028d446d9160305e3b097",
+        "user_count": "5a7fbbe658da698560e196d6ee1849c0f6d26dd7222a0501bcbb2c040aefc206",
+        "item_count": "2f24e32d296b90425f426424fa106826111e4a6b5dad9df7b6ed3fed3e0f1802",
+        "user_bias": "f65f912760cc8653d0a9e8037b72248b1a99f4cd346af3a79caa6da97a43495d",
+        "item_bias": "6e85dd01a7570477cd11162720669e723e01f61857c71c6d3117167cfce2d0f4"
+      },
+      "splits": {
+        "train": "9cadc9125a80be70d597562419fc487e0eda33e2da8916ee945d7df81d196197",
+        "validation": "f36640ef2f6b8e9e203b05fd95b3cef2ebe1bf9d833f4707762c460ceef3b5bc",
+        "test": "278c7e3f2a0e569c24007289b7b3786af158ee69d0da2092d1e69e309ba50019"
+      },
+      "candidates": {
+        "validation": {
+          "rows": "f36640ef2f6b8e9e203b05fd95b3cef2ebe1bf9d833f4707762c460ceef3b5bc",
+          "candidates": "26007005a30f843c9e3454b91ca92be58caa9a04ed24e3fa195ad2bb01c4c23d",
+          "candidate_id": "0b1a1cfca0feee4fd197cab872de1947478736ec33d51f89cb9fc1642202aa57",
+          "cases": 92226
+        },
+        "test": {
+          "rows": "278c7e3f2a0e569c24007289b7b3786af158ee69d0da2092d1e69e309ba50019",
+          "candidates": "96c98bdeed5f22cc4cd3559efeefdc6c3f0faf5fb0523a8b0c0b5cb5fa328209",
+          "candidate_id": "09d34f7b3321925ffb0b4e25fc0bca29989d62ed3c1700e86eb257c71d6dc49c",
+          "cases": 92228
+        }
+      }
+    }
+  }
+}
