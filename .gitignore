@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+Dataset/
+tmp/
+*.pt
+*.npz
+*.mat
+*.log
+.DS_Store
