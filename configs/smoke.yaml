@@ -1,0 +1,32 @@
+H: 0.02
+alpha: 0.5
+batch_size: 1024
+beta: 0.5
+c: 1.0
+candidate_seed: 42
+confidence_batch: 1024
+cpu_threads: 4
+dimension: 8
+edge_restoration: true
+epochs: 100
+epsilon: 5
+gamma: 0.5
+history_order: item_id
+learning_rate: 0.001
+log_operator: identity
+note: Synthetic BOTH dataset integration only; CLI smoke generates its own tiny data
+patience: 10
+pruning_rounding: floor
+refresh_interval: 5
+split_seed: 42
+training_seed: 42
+transformer:
+  attention_cells: 1000000
+  checkpoint_attention: true
+  dropout: 0.0
+  feedforward: 32
+  heads: 2
+  history_batch: 64
+  layers: 1
+  pooling: mean
+  positional: sinusoidal
