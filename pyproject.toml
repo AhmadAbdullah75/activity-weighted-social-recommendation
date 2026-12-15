@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pddsr-reproduction"
+version = "0.1.0"
+description = "PDDSR reconstruction, activity-aware variants and matched recommendation comparisons"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26,<3", "scipy>=1.11", "torch>=2.1", "PyYAML>=6", "psutil>=5"]
+
+[project.optional-dependencies]
+verification = ["pytest>=9,<10", "matplotlib>=3.8,<4"]
+
+[project.scripts]
+pddsr = "pddsr_reproduction.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
