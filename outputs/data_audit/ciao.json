@@ -1,0 +1,149 @@
+{
+  "dataset": "ciao",
+  "files": {
+    "rating": {
+      "relative_path": "Dataset/ciao/rating.mat",
+      "bytes": 1084296,
+      "sha256": "aa793568686285a93286ba9e56954fcce347370ad2e58c785760362ab12d2c2c",
+      "matlab_header": "MATLAB 5.0 MAT-file, Platform: PCWIN64, Created on: Fri Feb 24 17:28:03 2012",
+      "variables": [
+        [
+          "rating",
+          [
+            284086,
+            5
+          ],
+          "double"
+        ]
+      ],
+      "shape": [
+        284086,
+        5
+      ],
+      "dtype": "int32",
+      "sparse": false,
+      "nonfinite": 0,
+      "minimum": 0.0,
+      "maximum": 106797.0,
+      "columns": [
+        {
+          "minimum": 1.0,
+          "maximum": 7375.0,
+          "distinct": 7375
+        },
+        {
+          "minimum": 1.0,
+          "maximum": 106797.0,
+          "distinct": 105114
+        },
+        {
+          "minimum": 1.0,
+          "maximum": 28.0,
+          "distinct": 28
+        },
+        {
+          "minimum": 0.0,
+          "maximum": 5.0,
+          "distinct": 6
+        },
+        {
+          "minimum": 1.0,
+          "maximum": 7.0,
+          "distinct": 7
+        }
+      ]
+    },
+    "trustnetwork": {
+      "relative_path": "Dataset/ciao/trustnetwork.mat",
+      "bytes": 204371,
+      "sha256": "0a8963ed22e6b534ce8d14e478f54ce0af6f5a3440a67ed5a35e62486580ce3a",
+      "matlab_header": "MATLAB 5.0 MAT-file, Platform: PCWIN64, Created on: Fri Feb 24 17:28:30 2012",
+      "variables": [
+        [
+          "trustnetwork",
+          [
+            111781,
+            2
+          ],
+          "double"
+        ]
+      ],
+      "shape": [
+        111781,
+        2
+      ],
+      "dtype": "uint16",
+      "sparse": false,
+      "nonfinite": 0,
+      "minimum": 1.0,
+      "maximum": 7375.0,
+      "columns": [
+        {
+          "minimum": 1.0,
+          "maximum": 7375.0,
+          "distinct": 6792
+        },
+        {
+          "minimum": 1.0,
+          "maximum": 7375.0,
+          "distinct": 7297
+        }
+      ]
+    }
+  },
+  "schema_status": "Ciao five-column documented release",
+  "rating_columns": [
+    "user",
+    "product",
+    "category",
+    "rating",
+    "helpfulness"
+  ],
+  "trust_direction": "column 1 trusts column 2; outgoing neighbor supplies message to column 1",
+  "rating_rows": 284086,
+  "rating_users": {
+    "count": 7375,
+    "minimum": 1,
+    "maximum": 7375,
+    "gaps_in_range": 0,
+    "zero_present": false
+  },
+  "rating_items": {
+    "count": 105114,
+    "minimum": 1,
+    "maximum": 106797,
+    "gaps_in_range": 1683,
+    "zero_present": false
+  },
+  "graph_users": {
+    "count": 7317,
+    "minimum": 1,
+    "maximum": 7375,
+    "gaps_in_range": 58,
+    "zero_present": false
+  },
+  "rating_distribution": {
+    "0": 34,
+    "1": 11049,
+    "2": 14317,
+    "3": 31294,
+    "4": 88499,
+    "5": 138893
+  },
+  "zero_ratings": 34,
+  "out_of_range_ratings": 34,
+  "exact_duplicate_rating_rows": 652,
+  "repeated_user_item_occurrences": 1436,
+  "trust_rows": 111781,
+  "duplicate_trust_edges": 0,
+  "self_trust_edges": 0,
+  "rating_only_users": 58,
+  "graph_only_users": 0,
+  "node_overlap": 7317,
+  "reference_only_1_to_5": {
+    "rows": 284052,
+    "users": 7375,
+    "items": 105096,
+    "unique_pairs": 282619
+  }
+}
