@@ -1,0 +1,130 @@
+"""Train the matched PDDSR variants and save validation-selected checkpoints."""
+import argparse
+from hashlib import file_digest
+import json
+import os
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from zipfile import ZIP_DEFLATED, ZipFile
+
+import torch
+
+from pddsr_reproduction.utils.io import digest, write_json
+from pddsr_track_b.data import SEEDS, read_arrays
+from pddsr_track_b.profile import profile
+
+VARIANTS = ("base", "full", "activity_only", "floor_only")
+CAP, CADENCE, PATIENCE = 100, 5, 4
+MEMBERS = ("last.pt", "best.pt", "selected_validation.json", "report.json")
+
+
+def verify(path, protocol, restore=None):
+    with ZipFile(path) as bundle:
+        report = json.loads(bundle.read("report.json"))
+        if report["protocol"] != protocol:
+            raise ValueError(f"Wrong protocol for {path.name}")
+        expected_members = MEMBERS if report["selected_epoch"] is not None else ("last.pt", "report.json")
+        if (sorted(bundle.namelist()) != sorted(expected_members) or
+                set(report["files"]) != set(expected_members) - {"report.json"}):
+            raise ValueError(f"Invalid members in {path.name}")
+        for name, expected in report["files"].items():
+            with bundle.open(name) as stream:
+                if file_digest(stream, "sha256").hexdigest() != expected:
+                    raise ValueError(f"Invalid hash for {name} in {path.name}")
+        if restore is not None and report["status"] == "paused":
+            bundle.extractall(restore)
+    return report
+
+
+def run(root, backup, *, seed, variant, device, package_hash, cap=CAP, cadence=CADENCE, patience=PATIENCE,
+        target=None, diagnostic=False, graph_control=None, deterministic=False, robustness_scenario=None):
+    if (seed not in SEEDS or variant not in VARIANTS or min(cap, cadence, patience) < 1 or
+            not 1 <= (target or cap) <= cap or (diagnostic and device != "cpu")):
+        raise ValueError("Invalid training schedule or diagnostic device")
+    if graph_control is not None:
+        from pddsr_track_b.controls import GRAPH_CONTROLS
+        if graph_control not in GRAPH_CONTROLS or variant != "full" or not deterministic:
+            raise ValueError("Retrained graph ablations require the full variant and strict execution")
+    execution_context = None
+    if deterministic:
+        os.environ["CUBLAS_WORKSPACE_CONFIG"] = ":4096:8"
+        torch.use_deterministic_algorithms(True)
+        execution_context = dict(deterministic_algorithms=True, cublas_workspace_config=":4096:8")
+    backup = Path(backup).resolve()
+    backup.parent.mkdir(parents=True, exist_ok=True)
+    arrays, split = read_arrays(root / "outputs/track_b/ciao" / f"seed_{seed}")
+    strength = .25 if variant in ("full", "activity_only") else 1.
+    floor = 2 if variant in ("full", "floor_only") else 0
+    protocol = dict(seed=seed, variant=variant, strength=strength, floor=floor, cap=cap,
+                    validation_every=cadence, patience=patience, diagnostic=diagnostic, device=device,
+                    package_sha256=package_hash, split_id=split["artifact_id"], partition="validation",
+                    selection="full validation NDCG@20; exact ties retain earlier epoch")
+    if deterministic:
+        protocol.update(execution_context=execution_context, graph_control=graph_control)
+    if robustness_scenario is not None:
+        from pddsr_track_b.robustness import SCENARIOS
+        if robustness_scenario not in SCENARIOS or not deterministic or graph_control is not None:
+            raise ValueError("Robustness runs require a declared scenario and strict reference execution")
+        _, scenario = read_arrays(root / "outputs/track_b/robustness_inputs" / f"seed_{seed}" / robustness_scenario)
+        protocol["robustness"] = dict(scenario=robustness_scenario, artifact_id=scenario["artifact_id"])
+    with TemporaryDirectory(prefix=f"pddsr-{variant}-", dir=os.environ.get("PDDSR_WORK")) as temp:
+        output = Path(temp)
+        prior = verify(backup, protocol, restore=output) if backup.is_file() else None
+        if prior:
+            print(f"{variant}: recovered epoch {prior['completed_epochs']} ({prior['status']})", flush=True)
+            if prior["status"] == "completed" or prior["completed_epochs"] >= (target or cap):
+                return prior
+        best_epoch = prior["selected_epoch"] if prior else None
+        best_score = prior["selected_ndcg20"] if prior else None
+        stale = prior["stale"] if prior else 0
+
+        def save_epoch(checkpoint, logs, validation):
+            nonlocal best_epoch, best_score, stale
+            epoch = logs[-1]["epoch"]
+            if validation is not None:
+                score = validation["metrics"]["ndcg@20"]
+                if best_score is None or score > best_score:
+                    best_epoch, best_score, stale = epoch, score, 0
+                    # `last.pt` is trusted state generated by this runner.
+                    state = torch.load(checkpoint, weights_only=False, map_location="cpu")
+                    torch.save({k: state[k] for k in ("model", "retained", "binding", "epoch")}, output / "best.pt")
+                    write_json(output / "selected_validation.json", validation)
+                else:
+                    stale += 1
+            reason = "epoch_cap" if epoch == cap else "patience" if stale >= patience else None
+            files = {name: digest(output / name) for name in MEMBERS[:-1] if (output / name).is_file()}
+            report = dict(protocol=protocol, completed_epochs=epoch, selected_epoch=best_epoch,
+                          selected_ndcg20=best_score, stale=stale, stop_reason=reason,
+                          status="completed" if reason else "paused", epochs=logs, files=files)
+            write_json(output / "report.json", report)
+            temporary = backup.with_suffix(".partial")
+            with ZipFile(temporary, "w", ZIP_DEFLATED) as bundle:
+                for name in (*files, "report.json"):
+                    bundle.write(output / name, name)
+            verify(temporary, protocol)
+            expected = digest(temporary)
+            os.replace(temporary, backup)
+            if digest(backup) != expected:
+                raise OSError(f"Saved backup changed: {backup}")
+            print(f"{variant} epoch {epoch} saved and verified: {backup}", flush=True)
+            return reason is not None
+
+        start = prior["completed_epochs"] if prior else 0
+        profile(root, output, seed=seed, device_name=device, total_epochs=cap, session_epochs=(target or cap) - start,
+                users_limit=3 if diagnostic else len(arrays["validation_users"]), resume=prior is not None,
+                diagnostic_steps=1 if diagnostic else None, variant=variant, strength=strength, floor=floor,
+                validation_every=cadence, after_epoch=save_epoch, graph_control=graph_control,
+                execution_context=execution_context, robustness_scenario=robustness_scenario)
+        return verify(backup, protocol)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--seed", type=int, choices=SEEDS, required=True)
+    parser.add_argument("--variant", choices=VARIANTS, required=True)
+    parser.add_argument("--backup", type=Path, required=True)
+    parser.add_argument("--package-sha256", required=True)
+    parser.add_argument("--device", choices=("cpu", "cuda"), default="cuda")
+    args = parser.parse_args()
+    run(Path.cwd(), args.backup, seed=args.seed, variant=args.variant, device=args.device,
+        package_hash=args.package_sha256)
