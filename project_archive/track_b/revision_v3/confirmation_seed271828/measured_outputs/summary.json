@@ -1,0 +1,60 @@
+{
+  "study": "diffnet_item_memory_confirmation_v3",
+  "seed": 271828,
+  "partition": "test",
+  "package_sha256": "34d281f80a905114a3a17131e22f1613ba0a7fc3ef545a6e993450f363eba45d",
+  "selected": {
+    "lightgcn": {
+      "epoch": 100,
+      "checkpoint_sha256": "9ea895ebb211ae11971b0e92e1d085377085a7ec7a00f916fafd118c7ca98318"
+    },
+    "diffnetpp": {
+      "epoch": 20,
+      "checkpoint_sha256": "7517a95162518115dfd1b9d8291013db72ee6f9c980685169709b9352846ba13"
+    }
+  },
+  "metrics": {
+    "lightgcn": {
+      "recall@10": 0.0414429269028049,
+      "precision@10": 0.012654028436018957,
+      "map@10": 0.01874005287124504,
+      "ndcg@10": 0.03139453426410761,
+      "recall@20": 0.058378143047092074,
+      "precision@20": 0.008854660347551342,
+      "map@20": 0.019846150902838453,
+      "ndcg@20": 0.036557803734850715
+    },
+    "diffnetpp": {
+      "recall@10": 0.04039413557044368,
+      "precision@10": 0.011311216429699844,
+      "map@10": 0.017766745123243843,
+      "ndcg@10": 0.029638192625233168,
+      "recall@20": 0.061210458862784076,
+      "precision@20": 0.008546603475513429,
+      "map@20": 0.019278991265166683,
+      "ndcg@20": 0.03612536427042756
+    },
+    "uniform_friend_memory": {
+      "recall@10": 0.04099617302002389,
+      "precision@10": 0.011453396524486572,
+      "map@10": 0.01761356615667155,
+      "ndcg@10": 0.02976010236886394,
+      "recall@20": 0.05744488135483224,
+      "precision@20": 0.008191153238546604,
+      "map@20": 0.01886218738426976,
+      "ndcg@20": 0.03499212751143321
+    },
+    "activity_weighted_friend_memory": {
+      "recall@10": 0.04449473352016024,
+      "precision@10": 0.012954186413902054,
+      "map@10": 0.01968312923876472,
+      "ndcg@10": 0.033045227684247,
+      "recall@20": 0.06480610587806512,
+      "precision@20": 0.009257503949447079,
+      "map@20": 0.021089521139361148,
+      "ndcg@20": 0.03921606379833006
+    }
+  },
+  "qualification": "One prospectively fixed new split of the same Ciao data; not independent new data. Focused confirmation against two strong baselines; other original comparisons remain development evidence.",
+  "overall_superiority_established": false
+}
