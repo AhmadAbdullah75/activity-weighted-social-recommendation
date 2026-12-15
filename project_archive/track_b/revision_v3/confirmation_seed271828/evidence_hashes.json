@@ -1,0 +1,8 @@
+{
+  "decision.json": "72c88b033da011328d4ac78668be033c98fb62b83bb1f0e7616b512f6c7170df",
+  "friend_confirmation_results.zip": "f6d9d0e7b3b458b0b1d296e89c692ab4bf2d0b952a43bf8eeae884cc9a1f3b35",
+  "friend_confirmation_results.zip.sha256": "f9be39bc4e810484e4a80f662dc04c39da4d1352fc0d410dedbeba601b13cfe3",
+  "verification.json": "2426afa794f58edececfa81243afc3aafce7291e99cb155de7789ddf176c4a6c",
+  "verify_diffnet_confirmation_download.py": "53d255ec4d98eaf8caf9f33f7643cdcaa818532d0082294a9239fe3de46a2dfc",
+  "weight_replay.json": "ca8ca2e0f952f7cfc869784090636c5d52d5499b3afa2a0f02a8d3f5b2a65681"
+}
