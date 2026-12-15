@@ -1,0 +1,7 @@
+{
+  "comparison.json": "a0ffc56d337664c97f348ab03a12d6694507024a2ff8b0a2d3b6e53f57884511",
+  "fresh_basepaper_seed271828_results.zip": "abaf3a60150b9a26312482c46c53569113922ff4bb8a22539a9c5b4c2ac98839",
+  "fresh_basepaper_seed271828_results.zip.sha256": "91791ef232e2de0c7c036781e6d043636c97a8b0c3967b28be6bc6c68f99e993",
+  "verification.json": "825b9af65b19af96d4adaff97fe6d168c4d8def00c90960307b6a0e2a3398e3c",
+  "verify_fresh_basepaper_download.py": "313603a79d9ea593034790dd43c3fd6b769dc87ad24f4d5a11271d863079c4f9"
+}
