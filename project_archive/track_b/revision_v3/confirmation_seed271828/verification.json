@@ -1,0 +1,124 @@
+{
+  "status": "passed",
+  "result_sha256": "f6d9d0e7b3b458b0b1d296e89c692ab4bf2d0b952a43bf8eeae884cc9a1f3b35",
+  "input_sha256": "34d281f80a905114a3a17131e22f1613ba0a7fc3ef545a6e993450f363eba45d",
+  "seed": 271828,
+  "partition": "test",
+  "test_users": 6330,
+  "recommendation_entries_verified": 506400,
+  "training": {
+    "lightgcn": {
+      "completed_epochs": 100,
+      "selected_epoch": 100,
+      "train_examples_per_epoch": 222963,
+      "optimizer_steps": 10900,
+      "training_seconds": 193.73134369899975,
+      "validation_seconds": 500.01307007199944
+    },
+    "diffnetpp": {
+      "completed_epochs": 40,
+      "selected_epoch": 20,
+      "train_examples_per_epoch": 178472,
+      "optimizer_steps": 880,
+      "training_seconds": 46.563114797998196,
+      "validation_seconds": 321.335261144
+    }
+  },
+  "metrics": {
+    "lightgcn": {
+      "recall@10": 0.0414429269028049,
+      "precision@10": 0.012654028436018957,
+      "map@10": 0.01874005287124504,
+      "ndcg@10": 0.03139453426410761,
+      "recall@20": 0.058378143047092074,
+      "precision@20": 0.008854660347551342,
+      "map@20": 0.019846150902838453,
+      "ndcg@20": 0.036557803734850715
+    },
+    "diffnetpp": {
+      "recall@10": 0.04039413557044368,
+      "precision@10": 0.011311216429699844,
+      "map@10": 0.017766745123243843,
+      "ndcg@10": 0.029638192625233168,
+      "recall@20": 0.061210458862784076,
+      "precision@20": 0.008546603475513429,
+      "map@20": 0.019278991265166683,
+      "ndcg@20": 0.03612536427042756
+    },
+    "uniform_friend_memory": {
+      "recall@10": 0.04099617302002389,
+      "precision@10": 0.011453396524486572,
+      "map@10": 0.01761356615667155,
+      "ndcg@10": 0.02976010236886394,
+      "recall@20": 0.05744488135483224,
+      "precision@20": 0.008191153238546604,
+      "map@20": 0.01886218738426976,
+      "ndcg@20": 0.03499212751143321
+    },
+    "activity_weighted_friend_memory": {
+      "recall@10": 0.04449473352016024,
+      "precision@10": 0.012954186413902054,
+      "map@10": 0.01968312923876472,
+      "ndcg@10": 0.033045227684247,
+      "recall@20": 0.06480610587806512,
+      "precision@20": 0.009257503949447079,
+      "map@20": 0.021089521139361148,
+      "ndcg@20": 0.03921606379833006
+    }
+  },
+  "relative_gains_percent": {
+    "lightgcn": {
+      "recall@10": 7.363878097974763,
+      "precision@10": 2.372034956304625,
+      "map@10": 5.032410388589392,
+      "ndcg@10": 5.257900646822389,
+      "recall@20": 11.010906643241093,
+      "precision@20": 4.549509366636961,
+      "map@20": 6.265044756587357,
+      "ndcg@20": 7.271388846987037
+    },
+    "diffnetpp": {
+      "recall@10": 10.151468503554174,
+      "precision@10": 14.525139664804465,
+      "map@10": 10.786354519228825,
+      "ndcg@10": 11.495421134800154,
+      "recall@20": 5.874236334907135,
+      "precision@20": 8.317929759704246,
+      "map@20": 9.391206465587931,
+      "ndcg@20": 8.55548335725036
+    },
+    "uniform_friend_memory": {
+      "recall@10": 8.533870950411737,
+      "precision@10": 13.103448275862073,
+      "map@10": 11.749824332474956,
+      "ndcg@10": 11.03868956721088,
+      "recall@20": 12.814413311715644,
+      "precision@20": 13.018322082931544,
+      "map@20": 11.80845948412581,
+      "ndcg@20": 12.071104523486698
+    }
+  },
+  "higher_on_all_eight_ranking_metrics_than_both_confirmed_baselines": true,
+  "paired_ndcg20": {
+    "lightgcn": {
+      "improved": 556,
+      "declined": 495,
+      "tied": 5279,
+      "mean_difference": 0.0026582600634793454
+    },
+    "diffnetpp": {
+      "improved": 482,
+      "declined": 422,
+      "tied": 5426,
+      "mean_difference": 0.0030906995279024988
+    },
+    "uniform_friend_memory": {
+      "improved": 487,
+      "declined": 286,
+      "tied": 5557,
+      "mean_difference": 0.004223936286896843
+    }
+  },
+  "scope": "Single fixed new split of Ciao; both strong baselines confirmed. Six-baseline fresh-split and independent-data superiority are not established.",
+  "overall_superiority_established": false
+}
