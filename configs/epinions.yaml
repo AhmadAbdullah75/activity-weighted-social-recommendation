@@ -1,0 +1,32 @@
+dataset: epinions
+dimension: 8
+batch_size: 1024
+epochs: 100
+patience: 10
+learning_rate: 0.001
+epsilon: 5
+H: 0.02
+gamma: 0.5
+alpha: 0.5
+c: 1.0
+beta: 0.5
+refresh_interval: 5
+pruning_rounding: floor
+log_operator: identity
+edge_restoration: true
+history_order: item_id
+training_seed: 42
+split_seed: 42
+candidate_seed: 42
+confidence_batch: 1024
+cpu_threads: 4
+transformer:
+  layers: 1
+  heads: 2
+  feedforward: 32
+  dropout: 0.0
+  pooling: mean
+  positional: sinusoidal
+  attention_cells: 1000000
+  history_batch: 64
+  checkpoint_attention: true
