@@ -1,0 +1,89 @@
+{
+  "status": "six_baseline_test_comparison_verified_pddsr_pending",
+  "seed": 271828,
+  "partition": "test",
+  "test_users": 6330,
+  "metrics": {
+    "lightgcn": {
+      "recall@10": 0.0414429269028049,
+      "precision@10": 0.012654028436018957,
+      "map@10": 0.01874005287124504,
+      "ndcg@10": 0.03139453426410761,
+      "recall@20": 0.058378143047092074,
+      "precision@20": 0.008854660347551342,
+      "map@20": 0.019846150902838453,
+      "ndcg@20": 0.036557803734850715
+    },
+    "diffnetpp": {
+      "recall@10": 0.04039413557044368,
+      "precision@10": 0.011311216429699844,
+      "map@10": 0.017766745123243843,
+      "ndcg@10": 0.029638192625233168,
+      "recall@20": 0.061210458862784076,
+      "precision@20": 0.008546603475513429,
+      "map@20": 0.019278991265166683,
+      "ndcg@20": 0.03612536427042756
+    },
+    "svdpp": {
+      "recall@10": 0.01576808507726258,
+      "precision@10": 0.004518167456556082,
+      "map@10": 0.006321015566135178,
+      "ndcg@10": 0.011290527187176717,
+      "recall@20": 0.02417472669575036,
+      "precision@20": 0.0034360189573459715,
+      "map@20": 0.0068577840062312295,
+      "ndcg@20": 0.01390560197799054
+    },
+    "neumf": {
+      "recall@10": 0.03822618044373964,
+      "precision@10": 0.011248025276461297,
+      "map@10": 0.016553138546683083,
+      "ndcg@10": 0.027905214747840273,
+      "recall@20": 0.054491591906206824,
+      "precision@20": 0.008025276461295418,
+      "map@20": 0.017647266349559498,
+      "ndcg@20": 0.03282776098761205
+    },
+    "trustmf": {
+      "recall@10": 0.00038537050967777487,
+      "precision@10": 0.00020537124802527646,
+      "map@10": 0.0001284343472337153,
+      "ndcg@10": 0.0003214527949604223,
+      "recall@20": 0.001485094903241031,
+      "precision@20": 0.0002922590837282781,
+      "map@20": 0.00019726833505749258,
+      "ndcg@20": 0.0006881251136255797
+    },
+    "graphrec": {
+      "recall@10": 5.26592943654555e-05,
+      "precision@10": 1.579778830963665e-05,
+      "map@10": 5.851032707272833e-06,
+      "ndcg@10": 2.2317057323827644e-05,
+      "recall@20": 5.26592943654555e-05,
+      "precision@20": 7.898894154818326e-06,
+      "map@20": 5.851032707272833e-06,
+      "ndcg@20": 2.2317057323827644e-05
+    },
+    "proposed": {
+      "recall@10": 0.04449473352016024,
+      "precision@10": 0.012954186413902054,
+      "map@10": 0.01968312923876472,
+      "ndcg@10": 0.033045227684247,
+      "recall@20": 0.06480610587806512,
+      "precision@20": 0.009257503949447079,
+      "map@20": 0.021089521139361148,
+      "ndcg@20": 0.03921606379833006
+    }
+  },
+  "proposed_wins_all_eight_ranking_metrics_against_all_six": true,
+  "evidence": {
+    "two_baseline_and_proposal": "f6d9d0e7b3b458b0b1d296e89c692ab4bf2d0b952a43bf8eeae884cc9a1f3b35",
+    "four_baseline_completion": "cc6cb69e3fadbb0ad6bbb9d68eb91fbcef3f2d0e62ce3cbc7e42908f5747a00f"
+  },
+  "pending": [
+    "PDDSR reconstruction completed checkpoint and fixed test evaluation",
+    "PDDSR result audit and final same-split comparison"
+  ],
+  "qualification": "Fixed proposed method and original comparator settings. One Ciao split; the four-baseline extension followed inspection of the earlier two-baseline test. No cross-dataset or published-baseline-fidelity claim.",
+  "overall_project_complete": false
+}
