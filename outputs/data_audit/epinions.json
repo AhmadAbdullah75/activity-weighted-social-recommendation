@@ -1,0 +1,142 @@
+{
+  "dataset": "epinions",
+  "files": {
+    "rating": {
+      "relative_path": "Dataset/epinions/rating.mat",
+      "bytes": 3360725,
+      "sha256": "4fe1dd12896dbfc3d2b3e696c749947382d9725add4545cb6c44ee11c8e22159",
+      "matlab_header": "MATLAB 5.0 MAT-file, Platform: PCWIN64, Created on: Fri Feb 24 17:25:25 2012",
+      "variables": [
+        [
+          "rating",
+          [
+            922267,
+            4
+          ],
+          "double"
+        ]
+      ],
+      "shape": [
+        922267,
+        4
+      ],
+      "dtype": "int32",
+      "sparse": false,
+      "nonfinite": 0,
+      "minimum": 1.0,
+      "maximum": 296277.0,
+      "columns": [
+        {
+          "minimum": 1.0,
+          "maximum": 22166.0,
+          "distinct": 22164
+        },
+        {
+          "minimum": 1.0,
+          "maximum": 296277.0,
+          "distinct": 296277
+        },
+        {
+          "minimum": 1.0,
+          "maximum": 27.0,
+          "distinct": 27
+        },
+        {
+          "minimum": 1.0,
+          "maximum": 5.0,
+          "distinct": 5
+        }
+      ]
+    },
+    "trustnetwork": {
+      "relative_path": "Dataset/epinions/trustnetwork.mat",
+      "bytes": 731441,
+      "sha256": "9cd648ab98c2e02799bfed0ae186dbc8736e97178d18bf471cc168770f39cf0a",
+      "matlab_header": "MATLAB 5.0 MAT-file, Platform: PCWIN64, Created on: Fri Feb 24 17:26:11 2012",
+      "variables": [
+        [
+          "trustnetwork",
+          [
+            355754,
+            2
+          ],
+          "double"
+        ]
+      ],
+      "shape": [
+        355754,
+        2
+      ],
+      "dtype": "uint16",
+      "sparse": false,
+      "nonfinite": 0,
+      "minimum": 1.0,
+      "maximum": 22166.0,
+      "columns": [
+        {
+          "minimum": 2.0,
+          "maximum": 22165.0,
+          "distinct": 15451
+        },
+        {
+          "minimum": 1.0,
+          "maximum": 22166.0,
+          "distinct": 15892
+        }
+      ]
+    }
+  },
+  "schema_status": "Epinions four-column structural match; release provenance unresolved",
+  "rating_columns": [
+    "user",
+    "product",
+    "category",
+    "rating"
+  ],
+  "trust_direction": "column 1 trusts column 2; outgoing neighbor supplies message to column 1",
+  "rating_rows": 922267,
+  "rating_users": {
+    "count": 22164,
+    "minimum": 1,
+    "maximum": 22166,
+    "gaps_in_range": 2,
+    "zero_present": false
+  },
+  "rating_items": {
+    "count": 296277,
+    "minimum": 1,
+    "maximum": 296277,
+    "gaps_in_range": 0,
+    "zero_present": false
+  },
+  "graph_users": {
+    "count": 18098,
+    "minimum": 1,
+    "maximum": 22166,
+    "gaps_in_range": 4068,
+    "zero_present": false
+  },
+  "rating_distribution": {
+    "1": 52967,
+    "2": 68807,
+    "3": 119763,
+    "4": 290952,
+    "5": 389778
+  },
+  "zero_ratings": 0,
+  "out_of_range_ratings": 0,
+  "exact_duplicate_rating_rows": 6118,
+  "repeated_user_item_occurrences": 9826,
+  "trust_rows": 355754,
+  "duplicate_trust_edges": 27,
+  "self_trust_edges": 224,
+  "rating_only_users": 4067,
+  "graph_only_users": 1,
+  "node_overlap": 18097,
+  "reference_only_1_to_5": {
+    "rows": 922267,
+    "users": 22164,
+    "items": 296277,
+    "unique_pairs": 912441
+  }
+}
