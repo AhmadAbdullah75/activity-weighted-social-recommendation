@@ -1,0 +1,57 @@
+{
+  "status": "passed",
+  "result_sha256": "abaf3a60150b9a26312482c46c53569113922ff4bb8a22539a9c5b4c2ac98839",
+  "input_sha256": "15ab9012c059b7b48fad9e3c74068d07948d53401acc89395188cd14314a1260",
+  "parent_result_sha256": "f6d9d0e7b3b458b0b1d296e89c692ab4bf2d0b952a43bf8eeae884cc9a1f3b35",
+  "seed": 271828,
+  "partition": "test",
+  "test_users": 6330,
+  "completed_epochs": 75,
+  "selected_epoch": 55,
+  "stop_reason": "four consecutive validation checks without improvement",
+  "optimizer_steps": 16350,
+  "original_46_epoch_prefix_preserved": true,
+  "test_recommendation_entries_verified": 126600,
+  "selected_validation_recommendation_entries_verified": 114780,
+  "basepaper_metrics": {
+    "recall@10": 0.026641951666526133,
+    "precision@10": 0.007187993680884676,
+    "map@10": 0.009654925569490566,
+    "ndcg@10": 0.01753871953516718,
+    "recall@20": 0.03798546349986678,
+    "precision@20": 0.00509478672985782,
+    "map@20": 0.010434502712496446,
+    "ndcg@20": 0.020926588881488916
+  },
+  "native_rating_metrics": {
+    "mae": 7.175511812192781,
+    "rmse": 8.415987414174896,
+    "user_macro_mae": 6.661612101570449,
+    "user_macro_rmse": 6.927424514911642
+  },
+  "proposed": {
+    "recall@10": 0.04449473352016024,
+    "precision@10": 0.012954186413902054,
+    "map@10": 0.01968312923876472,
+    "ndcg@10": 0.033045227684247,
+    "recall@20": 0.06480610587806512,
+    "precision@20": 0.009257503949447079,
+    "map@20": 0.021089521139361148,
+    "ndcg@20": 0.03921606379833006
+  },
+  "proposed_relative_ranking_gains_over_basepaper_percent": {
+    "recall@10": 67.0100376920395,
+    "precision@10": 80.21978021978022,
+    "map@10": 103.86619344806904,
+    "ndcg@10": 88.41300026485666,
+    "recall@20": 70.6076480501348,
+    "precision@20": 81.70542635658917,
+    "map@20": 102.11333228275619,
+    "ndcg@20": 87.3982617062808
+  },
+  "proposed_higher_on_all_eight_ranking_metrics_than_pddsr_reconstruction": true,
+  "training_seconds": 8825.425751928004,
+  "validation_seconds": 3002.0476585410015,
+  "qualification": "One fixed cleaned-Ciao split. PDDSR is the documented reconstruction with unresolved author implementation details; the proposal is a ranking method, not a calibrated rating predictor.",
+  "overall_project_complete": false
+}
