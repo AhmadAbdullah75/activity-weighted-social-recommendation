@@ -1,0 +1,6 @@
+numpy==1.26.4
+scipy==1.17.0
+PyYAML==6.0.3
+psutil==7.2.2
+pytest==9.1.1
+# Retain platform-provided CUDA-compatible torch>=2.1; log actual version.
